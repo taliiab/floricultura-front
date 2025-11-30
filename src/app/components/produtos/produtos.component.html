@@ -1,0 +1,31 @@
+<!-- src/app/components/produtos/produtos.component.html -->
+<div class="produtos-container">
+  <h2>🌸 Produtos Disponíveis</h2>
+
+  <!-- Mensagens -->
+  <div *ngIf="carregando" class="mensagem">Carregando produtos...</div>
+  <div *ngIf="erro" class="mensagem erro">❌ Não foi possível carregar os produtos.</div>
+
+  <!-- Tabela de produtos -->
+  <table *ngIf="!carregando && !erro" class="produtos-tabela">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Descrição</th>
+        <th>Preço (R$)</th>
+        <th>Estoque</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let produto of produtos; trackBy: trackById">
+        <td>{{ produto.nome }}</td>
+        <td>{{ produto.descricao }}</td>
+        <td>{{ produto.preco | number:'1.2-2' }}</td>
+        <td>{{ produto.estoque }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+  <button class="btn-voltar" (click)="voltar()">⬅ Voltar</button>
+</div>

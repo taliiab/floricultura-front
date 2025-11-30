@@ -1,0 +1,43 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2>🌸 Floricultura Login</h2>
+
+    <form (ngSubmit)="onLogin()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input 
+          id="email" 
+          type="email" 
+          [(ngModel)]="email" 
+          name="email" 
+          required 
+          placeholder="seu@email.com"
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <input 
+          id="senha" 
+          type="password" 
+          [(ngModel)]="senha" 
+          name="senha" 
+          required 
+          placeholder="Sua senha"
+        >
+      </div>
+
+      <button type="submit" [disabled]="loginInProgress">
+        {{ loginInProgress ? 'Entrando...' : 'Login' }}
+      </button>
+
+      <p class="error-message" *ngIf="loginFailed">
+        ❌ Email ou senha incorretos. Tente novamente!
+      </p>
+
+      <p class="success-message" *ngIf="authService.isLoggedIn && !loginFailed">
+        ✅ Login realizado com sucesso!
+      </p>
+    </form>
+  </div>
+</div>

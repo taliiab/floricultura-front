@@ -1,0 +1,33 @@
+<div class="pedidos-container">
+  <h2>📦 Entregas</h2>
+
+  <div *ngIf="carregando" class="mensagem">Carregando entregas...</div>
+  <div *ngIf="erro" class="mensagem erro">Erro ao carregar as entregas.</div>
+
+  <table *ngIf="!carregando && !erro" class="pedidos-tabela">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Pedido</th>
+        <th>Cliente</th>
+        <th>Valor (R$)</th>
+        <th>Status Pedido</th>
+        <th>Status Entrega</th>
+        <th>Data Pedido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let entrega of entregas; trackBy: trackById">
+        <td>{{ entrega.id }}</td>
+        <td>{{ entrega.pedido.id }}</td>
+        <td>{{ entrega.pedido.pessoa.nome }}</td>
+        <td>{{ entrega.pedido.valorTotal | number:'1.2-2' }}</td>
+        <td>{{ entrega.pedido.status }}</td>
+        <td>{{ entrega.status }}</td>
+        <td>{{ entrega.pedido.dataPedido | date:'short' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button class="btn-voltar" (click)="voltar()">Voltar</button>
+</div>

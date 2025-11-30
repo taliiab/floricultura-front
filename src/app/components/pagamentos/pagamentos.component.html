@@ -1,0 +1,33 @@
+<div class="pedidos-container">
+  <h2>💳 Pagamentos</h2>
+
+  <div *ngIf="carregando" class="mensagem">Carregando pagamentos...</div>
+  <div *ngIf="erro" class="mensagem erro">Erro ao carregar os pagamentos.</div>
+
+  <table *ngIf="!carregando && !erro" class="pedidos-tabela">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Pedido</th>
+        <th>Cliente</th>
+        <th>Valor (R$)</th>
+        <th>Status Pedido</th>
+        <th>Status Pagamento</th>
+        <th>Data Pedido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let pagamento of pagamentos; trackBy: trackById">
+        <td>{{ pagamento.id }}</td>
+        <td>{{ pagamento.pedido.id }}</td>
+        <td>{{ pagamento.pedido.pessoa.nome }}</td>
+        <td>{{ pagamento.pedido.valorTotal | number:'1.2-2' }}</td>
+        <td>{{ pagamento.pedido.status }}</td>
+        <td>{{ pagamento.status }}</td>
+        <td>{{ pagamento.pedido.dataPedido | date:'short' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <button class="btn-voltar" (click)="voltar()">⬅ Voltar</button>
+</div>
