@@ -58,20 +58,21 @@
           "defaultConfiguration": "production"
         },
         "serve": {
-          "builder": "@angular/build:dev-server",
-          "configurations": {
-            "production": {
-              "buildTarget": "floricultura-front:build:production"
-            },
-            "development": {
-              "buildTarget": "floricultura-front:build:development"
-            }
-          },
-          "defaultConfiguration": "development"
-        },
-        "test": {
-          "builder": "@angular/build:unit-test"
-        }
+  "builder": "@angular/build:dev-server",
+  "options": {
+    "port": 8081
+  },
+  "configurations": {
+    "production": {
+      "buildTarget": "floricultura-front:build:production"
+    },
+    "development": {
+      "buildTarget": "floricultura-front:build:development",
+      "port": 8081
+    }
+  },
+  "defaultConfiguration": "development"
+}
       }
     }
   }

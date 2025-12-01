@@ -1,59 +1,71 @@
-# FloriculturaFront
+# 🌻 Floricultura Front-End 🌻
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.1.
+Este projeto é a interface web de uma **floricultura**, construída com **Angular (standalone components)**, permitindo gerenciar produtos e pagamentos.
 
-## Development server
+---
 
-To start a local development server, run:
+## 🛠️ Tecnologias utilizadas
+
+* **Angular** (standalone components)
+* **TypeScript**
+* **HTML / CSS / SCSS**
+* **RxJS** para consumo de API
+* **Angular Router** para navegação
+* **API REST** (back-end) para produtos e pagamentos
+
+
+---
+
+## 📥 Instalação
+
+1. Clone o repositório:
+
+```bash
+git clone <URL_DO_REPOSITORIO>
+cd floricultura-front
+```
+
+2. Instale as dependências:
+
+```bash
+npm install
+```
+
+3. Execute o projeto:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+> O projeto está configurado para rodar na **porta 8081**.
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## ⚙️ Configuração de porta
 
-```bash
-ng generate component component-name
+No `angular.json`, a porta padrão foi definida como `8081`:
+
+```json
+"serve": {
+  "builder": "@angular/build:dev-server",
+  "options": {
+    "port": 8081
+  },
+  ...
+}
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## 📝Uso
 
-## Building
+* Acesse: `http://localhost:8081`
+* Atualize registros conforme necessário
 
-To build the project run:
+---
 
-```bash
-ng build
-```
+## 👩‍💻 Dev
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Nome: Talia Bosi
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Disciplina: Programação Orientada a Objetos Web 2
