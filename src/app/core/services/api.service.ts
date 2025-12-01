@@ -16,9 +16,24 @@ export class ApiService {
   return { headers: new HttpHeaders({ Authorization: `Bearer ${token}` }) };
 }
 
-
-  getProdutos(): Observable<any[]> {
+getProdutos(): Observable<any[]> {
     return this.http.get<any[]>(`${this.base}/produto/listar`, this.getHeaders());
+  }
+
+  getProdutoById(id: number): Observable<any> {
+  return this.http.get(`${this.base}/produto/buscar/id/${id}`, this.getHeaders());
+}
+
+  criarProduto(produto: any): Observable<any> {
+    return this.http.post(`${this.base}/produto/criar`, produto, this.getHeaders());
+  }
+
+  atualizarProduto(id: number, produto: any): Observable<any> {
+    return this.http.put(`${this.base}/produto/atualizar/${id}`, produto, this.getHeaders());
+  }
+
+  deletarProduto(id: number): Observable<any> {
+    return this.http.delete(`${this.base}/produto/excluir/${id}`, this.getHeaders());
   }
 
   getPedidos(): Observable<any[]> {

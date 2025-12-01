@@ -1,0 +1,25 @@
+<div class="produto-container">
+  <h2>🌸 Adicionar Novo Produto</h2>
+
+  <div *ngIf="carregando" class="mensagem">Salvando produto...</div>
+  <div *ngIf="erro" class="mensagem erro">{{ erro }}</div>
+
+  <form [formGroup]="produtoForm" (ngSubmit)="criarProduto()">
+    <label>Nome:</label>
+    <input formControlName="nome" placeholder="Nome do produto" />
+
+    <label>Descrição:</label>
+    <textarea formControlName="descricao" placeholder="Descrição"></textarea>
+
+    <label>Preço (R$):</label>
+    <input type="number" formControlName="preco" />
+
+    <label>Estoque:</label>
+    <input type="number" formControlName="estoque" />
+
+    <div class="botoes">
+      <button type="submit" [disabled]="carregando">Salvar</button>
+      <button type="button" (click)="cancelar()">Cancelar</button>
+    </div>
+  </form>
+</div>

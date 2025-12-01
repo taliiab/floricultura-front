@@ -1,0 +1,84 @@
+.editar-container {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.card-editar {
+  background: #fff;
+  padding: 25px;
+  width: 420px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.titulo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-grupo label {
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-grupo input,
+.form-grupo textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.botoes {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.btn-salvar {
+  background-color: #4CAF50;
+  border: none;
+  padding: 10px 18px;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-salvar:hover {
+  background-color: #45a049;
+}
+
+.btn-voltar {
+  background-color: #777;
+  border: none;
+  padding: 10px 18px;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-voltar:hover {
+  background-color: #555;
+}
+
+.mensagem {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.mensagem.erro {
+  color: red;
+  font-weight: bold;
+}

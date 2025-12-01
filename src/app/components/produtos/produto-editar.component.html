@@ -1,0 +1,42 @@
+<div class="editar-container">
+
+  <div class="card-editar">
+
+    <h2 class="titulo">✏️ Editar Produto</h2>
+
+    <!-- Mensagens -->
+    <div *ngIf="carregando" class="mensagem">Carregando produto...</div>
+    <div *ngIf="erro" class="mensagem erro">❌ {{ mensagemErro }}</div>
+
+    <!-- Formulário -->
+    <form *ngIf="!carregando && !erro" (ngSubmit)="atualizar()" class="formulario">
+
+      <div class="form-grupo">
+        <label for="nome">Nome</label>
+        <input id="nome" type="text" [(ngModel)]="produto.nome" name="nome" required />
+      </div>
+
+      <div class="form-grupo">
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" [(ngModel)]="produto.descricao" name="descricao" rows="3"></textarea>
+      </div>
+
+      <div class="form-grupo">
+        <label for="preco">Preço (R$)</label>
+        <input id="preco" type="number" step="0.01" [(ngModel)]="produto.preco" name="preco" required />
+      </div>
+
+      <div class="form-grupo">
+        <label for="estoque">Estoque</label>
+        <input id="estoque" type="number" [(ngModel)]="produto.estoque" name="estoque" required />
+      </div>
+
+      <div class="botoes">
+        <button type="submit" class="btn-salvar">💾 Atualizar</button>
+        <button type="button" class="btn-voltar" (click)="voltar()">⬅ Voltar</button>
+      </div>
+
+    </form>
+
+  </div>
+</div>

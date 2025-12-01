@@ -16,7 +16,11 @@ export class PagamentosComponent implements OnInit {
   carregando: boolean = false;
   erro: boolean = false;
 
-  constructor(private api: ApiService, private router: Router, private cdr: ChangeDetectorRef) {}
+  constructor(
+    private api: ApiService,
+    private router: Router,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     this.carregarPagamentos();
@@ -39,6 +43,10 @@ export class PagamentosComponent implements OnInit {
         this.cdr.detectChanges();
       }
     });
+  }
+
+  editarPagamento(pagamento: any) {
+    this.router.navigate([`/pagamento/atualizar/${pagamento.id}`]);
   }
 
   trackById(index: number, pagamento: any) {

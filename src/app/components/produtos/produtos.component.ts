@@ -1,8 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef } from '@angular/core';
-import { ApiService } from '../../core/services/api.service';
 import { Router } from '@angular/router';
+import { ApiService } from '../../core/services/api.service';
 
 @Component({
   selector: 'app-produtos',
@@ -15,8 +14,13 @@ export class ProdutosComponent implements OnInit {
   produtos: any[] = [];
   carregando: boolean = false;
   erro: boolean = false;
+  mensagemErro: string = '';
 
-  constructor(private api: ApiService, private router: Router, private cdr: ChangeDetectorRef) {}
+  constructor(
+    private api: ApiService,
+    private router: Router,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     this.carregarProdutos();
@@ -28,25 +32,51 @@ export class ProdutosComponent implements OnInit {
 
     this.api.getProdutos().subscribe({
       next: (res: any[]) => {
-        console.log('Produtos recebidos:', res);
         this.produtos = res;
         this.carregando = false;
-        this.cdr.detectChanges();
+        this.cdr.detectChanges(); // força atualização imediata
       },
       error: (err) => {
         console.error('Erro ao carregar produtos', err);
         this.erro = true;
+        this.mensagemErro = 'Erro ao carregar produtos. Tente novamente mais tarde.';
         this.carregando = false;
         this.cdr.detectChanges();
       }
     });
   }
 
-  trackById(index: number, produto: any) {
-    return produto.id;
+  adicionarProduto() {
+    this.router.navigate(['/produto/criar']); // navega para a tela de adicionar
+  }
+
+  editarProduto(produto: any) {
+    this.router.navigate([`/produto/atualizar/${produto.id}`]); // navega para a tela de edição
+  }
+
+  excluirProduto(produto: any) {
+    if (!confirm(`Deseja realmente excluir o produto "${produto.nome}"?`)) {
+      return;
+    }
+
+    this.api.deletarProduto(produto.id).subscribe({
+      next: () => {
+        // remove o produto da lista
+        this.produtos = this.produtos.filter(p => p.id !== produto.id);
+        this.cdr.detectChanges(); // força atualização imediata
+      },
+      error: (err) => {
+        console.error('Erro ao excluir produto', err);
+        alert('Não foi possível excluir o produto. Tente novamente.');
+      }
+    });
   }
 
   voltar() {
-    this.router.navigate(['/home']); // Navega para tela inicial
+    this.router.navigate(['/home']); // volta para a home
+  }
+
+  trackById(index: number, produto: any) {
+    return produto.id;
   }
 }

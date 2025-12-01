@@ -1,4 +1,3 @@
-<!-- src/app/components/produtos/produtos.component.html -->
 <div class="produtos-container">
   <h2>🌸 Produtos Disponíveis</h2>
 
@@ -6,14 +5,18 @@
   <div *ngIf="carregando" class="mensagem">Carregando produtos...</div>
   <div *ngIf="erro" class="mensagem erro">❌ Não foi possível carregar os produtos.</div>
 
+  <!-- Botão para adicionar produto -->
+  <button class="btn-adicionar" (click)="adicionarProduto()">➕ Adicionar Produto</button>
+
   <!-- Tabela de produtos -->
-  <table *ngIf="!carregando && !erro" class="produtos-tabela">
+  <table *ngIf="!carregando && !erro && produtos.length > 0" class="produtos-tabela">
     <thead>
       <tr>
         <th>Nome</th>
         <th>Descrição</th>
         <th>Preço (R$)</th>
         <th>Estoque</th>
+        <th>Ações</th>
       </tr>
     </thead>
     <tbody>
@@ -22,10 +25,17 @@
         <td>{{ produto.descricao }}</td>
         <td>{{ produto.preco | number:'1.2-2' }}</td>
         <td>{{ produto.estoque }}</td>
+        <td>
+          <button class="btn-editar" (click)="editarProduto(produto)">✏️ Editar</button>
+          <button class="btn-excluir" (click)="excluirProduto(produto)">🗑️ Excluir</button>
+        </td>
       </tr>
     </tbody>
   </table>
 
+  <div *ngIf="!carregando && !erro && produtos.length === 0" class="mensagem">
+    Nenhum produto encontrado.
+  </div>
 
   <button class="btn-voltar" (click)="voltar()">⬅ Voltar</button>
 </div>

@@ -4,23 +4,30 @@
   <div *ngIf="carregando" class="mensagem">Carregando pedidos...</div>
   <div *ngIf="erro" class="mensagem erro">❌ Não foi possível carregar os pedidos.</div>
 
+  <button class="btn-adicionar">➕ Adicionar Pedido</button>
+
+
   <table *ngIf="!carregando && !erro && pedidos.length > 0" class="pedidos-tabela">
     <thead>
       <tr>
-        <th>ID</th>
         <th>Cliente</th>
         <th>Data</th>
         <th>Status</th>
         <th>Total (R$)</th>
+        <th>Ações</th>
       </tr>
     </thead>
     <tbody>
       <tr *ngFor="let pedido of pedidos; trackBy: trackById">
-        <td>{{ pedido.id }}</td>
         <td>{{ pedido.pessoa.nome }}</td>
         <td>{{ pedido.dataPedido | date:'short' }}</td>
         <td>{{ pedido.status }}</td>
         <td>{{ pedido.valorTotal | number:'1.2-2' }}</td>
+        <td>
+          <button class="btn-editar">✏️ Editar</button>
+          <button class="btn-excluir">🗑️ Excluir</button>
+        </td>
+        
       </tr>
     </tbody>
   </table>

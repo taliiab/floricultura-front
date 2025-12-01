@@ -10,5 +10,6 @@ export const AppRoutes: Routes = [
   { path: 'pagamento', loadComponent: () => import('./components/pagamentos/pagamentos.component').then(m => m.PagamentosComponent) },
   { path: 'pedido', loadComponent: () => import('./components/pedidos/pedidos.component').then(m => m.PedidosComponent) },
   { path: 'entrega', loadComponent: () => import('./components/entregas/entregas.component').then(m => m.EntregasComponent) },
- 
+  { path: 'produto/criar', loadComponent: () => import('./components/produtos/produto-novo.component').then(m => m.ProdutoNovoComponent) },
+  { path: 'produto/atualizar/:id', loadComponent: () => import('./components/produtos/produto-editar.component').then(m => m.AtualizarProdutoComponent )},
 ];

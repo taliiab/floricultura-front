@@ -3,9 +3,34 @@
   <p>Escolha uma das opções abaixo:</p>
 
   <div class="buttons-container">
-    <button routerLink="/produto">Produtos</button>
-    <button routerLink="/pagamento">Pagamentos</button>
-    <button routerLink="/pedido">Pedidos</button>
-    <button routerLink="/entrega">Entregas</button>
+    <div class="menu-item">
+      <span class="material-icons icon-home">local_florist</span>
+      <button routerLink="/produto" class="btn-home">Produtos</button>
+      <div class="descricao-card">Verifique, edite e adicione cada produto existente.</div>
+    </div>
+
+    <div class="menu-item">
+      <span class="material-icons icon-home">payment</span>
+      <button routerLink="/pagamento" class="btn-home">Pagamentos</button>
+      <div class="descricao-card">Gerencie pagamentos de cada pedido feito.</div>
+    </div>
+
+    <div class="menu-item">
+      <span class="material-icons icon-home">shopping_cart</span>
+      <button routerLink="/pedido" class="btn-home">Pedidos</button>
+      <div class="descricao-card">Acompanhe o status de todos os pedidos realizados.</div>
+    </div>
+
+    <div class="menu-item">
+      <span class="material-icons icon-home">local_shipping</span>
+      <button routerLink="/entrega" class="btn-home">Entregas</button>
+      <div class="descricao-card">Acesse o registro de entrega de cada pedido.</div>
+    </div>
+  </div>
+
+  <!-- Botão Sair fixo no canto inferior direito -->
+  <div class="menu-item menu-sair">
+    <span class="material-icons icon-sair">logout</span>
+    <button (click)="sair()" class="btn-sair">Sair</button>
   </div>
 </div>
